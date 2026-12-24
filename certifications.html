@@ -1,0 +1,1243 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certifications | Sami Alaslami</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* PAGE */
+
+        .cert-page {
+            min-height: 100vh;
+            padding: 45px 5% 75px;
+        }
+
+        .cert-heading {
+            text-align: center;
+            margin: 35px auto;
+        }
+
+        .cert-heading .section-label {
+            color: var(--olive, #85865d);
+            font-size: .8rem;
+            letter-spacing: 2px;
+        }
+
+        body.dark-mode .cert-heading .section-label {
+            color: #b18bd2;
+        }
+
+        .cert-heading h1 {
+            font-size: clamp(1.8rem, 3vw, 2.7rem);
+            margin: 12px 0;
+        }
+
+        .cert-heading p {
+            color: var(--text-secondary, #999080);
+            font-size: .9rem;
+        }
+
+        /* FILTERS */
+
+        .cert-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin: 0 auto 30px;
+        }
+
+        .cert-filter {
+            border: 1px solid var(--border-color, #ddd);
+            background: transparent;
+            color: inherit;
+            padding: 8px 17px;
+            border-radius: 30px;
+            cursor: pointer;
+            font: inherit;
+            font-size: .82rem;
+            transition: .25s;
+        }
+
+        .cert-filter:hover,
+        .cert-filter.active {
+            background: var(--olive, #85865d);
+            color: white;
+            border-color: transparent;
+        }
+
+        body.dark-mode .cert-filter:hover,
+        body.dark-mode .cert-filter.active {
+            background: #7950a0;
+        }
+
+        /* GRID */
+
+        .cert-grid {
+            max-width: 1250px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 17px;
+            align-items: stretch;
+        }
+
+        /* CARD */
+
+        .cert-card {
+            min-width: 0;
+            overflow: hidden;
+            border-radius: 15px;
+            padding: 10px;
+            background: var(--card-bg, rgba(255,255,255,.55));
+            border: 1px solid var(--border-color, rgba(130,125,90,.15));
+            box-shadow: 0 7px 22px rgba(70,60,40,.045);
+            display: flex;
+            flex-direction: column;
+            transition: transform .3s ease, box-shadow .3s ease;
+            opacity: 0;
+            transform: translateY(18px);
+        }
+
+        .cert-card.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .cert-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 13px 28px rgba(70,60,40,.11);
+        }
+
+        body.dark-mode .cert-card {
+            background: rgba(255,255,255,.035);
+            border-color: rgba(190,145,224,.13);
+            box-shadow: 0 7px 22px rgba(0,0,0,.14);
+        }
+
+        body.dark-mode .cert-card:hover {
+            box-shadow: 0 13px 28px rgba(125,70,160,.15);
+        }
+
+        .cert-preview {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1.42 / 1;
+            overflow: hidden;
+            border-radius: 9px;
+            background: #fff;
+            border: 1px solid rgba(120,110,80,.12);
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .cert-preview iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            pointer-events: none;
+            background: white;
+        }
+
+        .preview-icon {
+            position: absolute;
+            z-index: 2;
+            inset: 0;
+            margin: auto;
+            width: 35px;
+            height: 35px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            color: white;
+            background: rgba(30,30,30,.7);
+            opacity: 0;
+            transform: scale(.8);
+            transition: .25s;
+            pointer-events: none;
+        }
+
+        .cert-card:hover .preview-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* INFORMATION */
+
+        .cert-info {
+            padding: 11px 3px 3px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 6px;
+        }
+
+        .cert-type {
+            font-size: .65rem;
+            color: var(--olive, #85865d);
+            font-weight: 600;
+        }
+
+        body.dark-mode .cert-type {
+            color: #b18bd2;
+        }
+
+        .cert-info h2 {
+            font-size: .92rem;
+            line-height: 1.5;
+            margin: 0;
+            min-height: 42px;
+        }
+
+        .cert-subtitle {
+            font-size: .73rem;
+            color: var(--text-secondary, #999080);
+            line-height: 1.5;
+        }
+
+        .cert-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 5px;
+            margin-top: 5px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border-color, #ddd);
+        }
+
+        .cert-issuer {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .issuer-mark {
+            width: 27px;
+            height: 27px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 6px;
+            background: #f1eee8;
+            color: #333;
+            font-size: .6rem;
+            font-weight: 800;
+        }
+
+        /* MICROSOFT LOGO */
+
+        .microsoft-mark {
+            width: 23px;
+            height: 23px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 2px;
+            flex-shrink: 0;
+        }
+
+        .microsoft-mark span:nth-child(1) { background: #f25022; }
+        .microsoft-mark span:nth-child(2) { background: #7fba00; }
+        .microsoft-mark span:nth-child(3) { background: #00a4ef; }
+        .microsoft-mark span:nth-child(4) { background: #ffb900; }
+
+        .issuer-name {
+            font-size: .66rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .cert-date {
+            color: var(--text-secondary, #999080);
+            font-size: .65rem;
+            white-space: nowrap;
+            direction: ltr;
+        }
+
+        .cert-id {
+            color: var(--text-secondary, #999080);
+            font-size: .65rem;
+            overflow-wrap: anywhere;
+            margin-top: 2px;
+        }
+
+        .cert-open-btn {
+            width: 100%;
+            margin-top: 7px;
+            padding: 8px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--olive, #85865d);
+            color: white;
+            cursor: pointer;
+            font: inherit;
+            font-size: .73rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            transition: opacity .2s;
+        }
+
+        .cert-open-btn:hover {
+            opacity: .85;
+        }
+
+        body.dark-mode .cert-open-btn {
+            background: #7950a0;
+        }
+
+        .cert-open-btn svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* MODAL */
+
+        .cert-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(0,0,0,.82);
+            backdrop-filter: blur(7px);
+        }
+
+        .cert-modal.open {
+            display: flex;
+        }
+
+        .cert-modal-content {
+            width: min(950px, 100%);
+            height: min(88vh, 850px);
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            animation: modalIn .25s ease;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px) scale(.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .cert-modal-header {
+            min-height: 48px;
+            padding: 8px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f6f3ed;
+            color: #302a27;
+        }
+
+        .cert-modal-close {
+            width: 32px;
+            height: 32px;
+            border: 0;
+            border-radius: 8px;
+            background: #e8e2d9;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+        }
+
+        .cert-modal iframe {
+            flex: 1;
+            width: 100%;
+            border: 0;
+        }
+
+        /* BACK */
+
+        .cert-back {
+            display: flex;
+            justify-content: center;
+            margin-top: 45px;
+        }
+
+        .cert-back a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 20px;
+            border: 1px solid var(--border-color, #ddd);
+            border-radius: 11px;
+            color: inherit;
+            text-decoration: none;
+            font-size: .85rem;
+            transition: background .25s;
+        }
+
+        .cert-back a:hover {
+            background: var(--card-bg, #eee);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .cert-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cert-page {
+                padding: 30px 4% 55px;
+            }
+
+            .cert-grid {
+                gap: 10px;
+            }
+
+            .cert-card {
+                padding: 7px;
+                border-radius: 12px;
+            }
+
+            .cert-info {
+                padding-top: 8px;
+                gap: 5px;
+            }
+
+            .cert-info h2 {
+                font-size: .8rem;
+                min-height: 38px;
+            }
+
+            .cert-subtitle {
+                font-size: .67rem;
+            }
+
+            .cert-date,
+            .issuer-name,
+            .cert-id {
+                font-size: .59rem;
+            }
+
+            .cert-open-btn {
+                font-size: .68rem;
+                padding: 7px 4px;
+            }
+
+            .cert-filters {
+                gap: 6px;
+            }
+
+            .cert-filter {
+                padding: 7px 11px;
+                font-size: .73rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+        <div class="header-container">
+
+            <a href="index.html" class="brand">
+                <img src="images/profile.png"
+                     alt="Sami Alaslami"
+                     class="profile-photo">
+
+                <span class="brand-name"
+                      data-en="Sami Alaslami"
+                      data-ar="سامي الأسلمي">
+                    Sami Alaslami
+                </span>
+            </a>
+
+            <div class="header-controls">
+
+                <button id="theme-toggle"
+                        class="theme-toggle"
+                        aria-label="Toggle theme">
+                    <i data-lucide="moon"></i>
+                </button>
+
+                <button id="language-toggle"
+                        class="language-toggle"
+                        aria-label="Change language">
+                    <i data-lucide="globe"></i>
+                </button>
+
+            </div>
+        </div>
+    </header>
+
+
+    <main class="cert-page">
+
+        <div class="cert-heading">
+
+            <span class="section-label"
+                  data-en="MY PROFESSIONAL DEVELOPMENT"
+                  data-ar="تطوري المهني">
+                MY PROFESSIONAL DEVELOPMENT
+            </span>
+
+            <h1 data-en="Certifications & Courses"
+                data-ar="الشهادات والدورات">
+                Certifications & Courses
+            </h1>
+
+            <p data-en="A collection of my professional certifications and learning achievements."
+               data-ar="مجموعة من شهاداتي المهنية وإنجازاتي التدريبية.">
+                A collection of my professional certifications and learning achievements.
+            </p>
+
+        </div>
+
+
+        <!-- FILTERS -->
+
+        <div class="cert-filters">
+
+            <button class="cert-filter active"
+                    data-filter="all"
+                    data-en="All"
+                    data-ar="الكل">
+                All
+            </button>
+
+            <button class="cert-filter"
+                    data-filter="data"
+                    data-en="Data"
+                    data-ar="تحليل البيانات">
+                Data
+            </button>
+
+            <button class="cert-filter"
+                    data-filter="project"
+                    data-en="Project Management"
+                    data-ar="إدارة المشاريع">
+                Project Management
+            </button>
+
+            <button class="cert-filter"
+                    data-filter="it"
+                    data-en="IT"
+                    data-ar="تقنية المعلومات">
+                IT
+            </button>
+
+            <button class="cert-filter"
+                    data-filter="other"
+                    data-en="Other"
+                    data-ar="أخرى">
+                Other
+            </button>
+
+        </div>
+
+
+        <!-- CERTIFICATES -->
+
+        <div class="cert-grid">
+
+
+            <!-- 1. MICROSOFT EXCEL -->
+
+            <article class="cert-card" data-category="data">
+
+                <button class="cert-preview"
+                        data-pdf="files/Excel_2019_Associate.pdf"
+                        data-title-en="Microsoft Office Specialist - Excel 2019"
+                        data-title-ar="أخصائي Microsoft Office - Excel 2019">
+
+                    <iframe src="files/Excel_2019_Associate.pdf#page=1&toolbar=0&navpanes=0"></iframe>
+
+                    <span class="preview-icon">
+                        <i data-lucide="maximize-2"></i>
+                    </span>
+                </button>
+
+                <div class="cert-info">
+
+                    <span class="cert-type"
+                          data-en="PROFESSIONAL CERTIFICATION"
+                          data-ar="شهادة مهنية">
+                        PROFESSIONAL CERTIFICATION
+                    </span>
+
+                    <h2 data-en="Excel 2019 Associate"
+                        data-ar="أخصائي Excel 2019">
+                        Excel 2019 Associate
+                    </h2>
+
+                    <span class="cert-subtitle"
+                          data-en="Microsoft Office Specialist"
+                          data-ar="أخصائي Microsoft Office">
+                        Microsoft Office Specialist
+                    </span>
+
+                    <div class="cert-meta">
+                        <div class="cert-issuer">
+                            <div class="microsoft-mark">
+                                <span></span><span></span>
+                                <span></span><span></span>
+                            </div>
+                            <span class="issuer-name">Microsoft</span>
+                        </div>
+
+                        <span class="cert-date">24 Jan 2024</span>
+                    </div>
+
+                    <span class="cert-id">ID: GGr8-uSRB</span>
+
+                    <button class="cert-open-btn"
+                            data-pdf="files/Excel_2019_Associate.pdf"
+                            data-title-en="Microsoft Office Specialist - Excel 2019"
+                            data-title-ar="أخصائي Microsoft Office - Excel 2019">
+                        <i data-lucide="eye"></i>
+                        <span data-en="View Certificate" data-ar="عرض الشهادة">View Certificate</span>
+                    </button>
+
+                </div>
+            </article>
+
+
+            <!-- 2. CAPM -->
+
+            <article class="cert-card" data-category="project">
+
+                <button class="cert-preview"
+                        data-pdf="files/CAPM.pdf"
+                        data-title-en="Certified Associate in Project Management"
+                        data-title-ar="مساعد معتمد في إدارة المشاريع">
+
+                    <iframe src="files/CAPM.pdf#page=1&toolbar=0&navpanes=0"></iframe>
+
+                    <span class="preview-icon">
+                        <i data-lucide="maximize-2"></i>
+                    </span>
+                </button>
+
+                <div class="cert-info">
+
+                    <span class="cert-type"
+                          data-en="PROFESSIONAL CERTIFICATION"
+                          data-ar="شهادة مهنية">
+                        PROFESSIONAL CERTIFICATION
+                    </span>
+
+                    <h2>CAPM®</h2>
+
+                    <span class="cert-subtitle"
+                          data-en="Certified Associate in Project Management"
+                          data-ar="مساعد معتمد في إدارة المشاريع">
+                        Certified Associate in Project Management
+                    </span>
+
+                    <div class="cert-meta">
+                        <div class="cert-issuer">
+                            <span class="issuer-mark">PMI</span>
+                            <span class="issuer-name">PMI</span>
+                        </div>
+
+                        <span class="cert-date">02 May 2024</span>
+                    </div>
+
+                    <span class="cert-id">ID: 3811069</span>
+
+                    <span class="cert-id"
+                          data-en="Expires: 02 May 2027"
+                          data-ar="الانتهاء: 02 مايو 2027">
+                        Expires: 02 May 2027
+                    </span>
+
+                    <button class="cert-open-btn"
+                            data-pdf="files/CAPM.pdf"
+                            data-title-en="CAPM - Project Management Institute"
+                            data-title-ar="CAPM - معهد إدارة المشاريع">
+                        <i data-lucide="eye"></i>
+                        <span data-en="View Certificate" data-ar="عرض الشهادة">View Certificate</span>
+                    </button>
+
+                </div>
+            </article>
+
+
+            <!-- 3. PYTHON -->
+
+            <article class="cert-card" data-category="data">
+
+                <button class="cert-preview"
+                        data-pdf="files/Data_Analysis_Python.pdf"
+                        data-title-en="Data Analysis Using Python"
+                        data-title-ar="تحليل البيانات باستخدام Python">
+
+                    <iframe src="files/Data_Analysis_Python.pdf#page=1&toolbar=0&navpanes=0"></iframe>
+
+                    <span class="preview-icon">
+                        <i data-lucide="maximize-2"></i>
+                    </span>
+                </button>
+
+                <div class="cert-info">
+
+                    <span class="cert-type"
+                          data-en="TRAINING CERTIFICATE"
+                          data-ar="شهادة تدريبية">
+                        TRAINING CERTIFICATE
+                    </span>
+
+                    <h2 data-en="Data Analysis Using Python"
+                        data-ar="تحليل البيانات باستخدام Python">
+                        Data Analysis Using Python
+                    </h2>
+
+                    <span class="cert-subtitle"
+                          data-en="25 Training Hours"
+                          data-ar="25 ساعة تدريبية">
+                        25 Training Hours
+                    </span>
+
+                    <div class="cert-meta">
+                        <div class="cert-issuer">
+                            <span class="issuer-mark" style="color:#164d86;">BA</span>
+                            <span class="issuer-name">Bayan Academy</span>
+                        </div>
+
+                        <span class="cert-date">18 Jul 2024</span>
+                    </div>
+
+                    <span class="cert-id">ID: 198262218</span>
+
+                    <button class="cert-open-btn"
+                            data-pdf="files/Data_Analysis_Python.pdf"
+                            data-title-en="Data Analysis Using Python"
+                            data-title-ar="تحليل البيانات باستخدام Python">
+                        <i data-lucide="eye"></i>
+                        <span data-en="View Certificate" data-ar="عرض الشهادة">View Certificate</span>
+                    </button>
+
+                </div>
+            </article>
+
+
+            <!-- 4. PMP TRAINING -->
+
+            <article class="cert-card" data-category="project">
+
+                <button class="cert-preview"
+                        data-pdf="files/PMP_Training.pdf"
+                        data-title-en="Professional Project Management Training"
+                        data-title-ar="دورة إدارة المشاريع الاحترافية">
+
+                    <iframe src="files/PMP_Training.pdf#page=1&toolbar=0&navpanes=0"></iframe>
+
+                    <span class="preview-icon">
+                        <i data-lucide="maximize-2"></i>
+                    </span>
+                </button>
+
+                <div class="cert-info">
+
+                    <span class="cert-type"
+                          data-en="TRAINING CERTIFICATE"
+                          data-ar="شهادة تدريبية">
+                        TRAINING CERTIFICATE
+                    </span>
+
+                    <h2 data-en="Professional Project Management"
+                        data-ar="إدارة المشاريع الاحترافية">
+                        Professional Project Management
+                    </h2>
+
+                    <span class="cert-subtitle"
+                          data-en="35 Training Hours"
+                          data-ar="35 ساعة تدريبية">
+                        35 Training Hours
+                    </span>
+
+                    <div class="cert-meta">
+                        <div class="cert-issuer">
+                            <span class="issuer-mark" style="color:#278c89;">KS</span>
+                            <span class="issuer-name">Kafaat Skills</span>
+                        </div>
+
+                        <span class="cert-date"
+                              data-en="Date not specified"
+                              data-ar="التاريخ غير محدد">
+                            Date not specified
+                        </span>
+                    </div>
+
+                    <span class="cert-id">No: 2608516395431812744075</span>
+
+                    <button class="cert-open-btn"
+                            data-pdf="files/PMP_Training.pdf"
+                            data-title-en="Professional Project Management Training"
+                            data-title-ar="دورة إدارة المشاريع الاحترافية">
+                        <i data-lucide="eye"></i>
+                        <span data-en="View Certificate" data-ar="عرض الشهادة">View Certificate</span>
+                    </button>
+
+                </div>
+            </article>
+
+
+            <!-- 5. IBM DATA ANALYTICS -->
+
+            <article class="cert-card" data-category="data">
+
+                <button class="cert-preview"
+                        data-pdf="files/IBM_Data_Analytics.pdf"
+                        data-title-en="Guided Learning Experience in Data Analytics"
+                        data-title-ar="تجربة التعلم الموجه في تحليل البيانات">
+
+                    <iframe src="files/IBM_Data_Analytics.pdf#page=1&toolbar=0&navpanes=0"></iframe>
+
+                    <span class="preview-icon">
+                        <i data-lucide="maximize-2"></i>
+                    </span>
+                </button>
+
+                <div class="cert-info">
+
+                    <span class="cert-type"
+                          data-en="TRAINING CERTIFICATE"
+                          data-ar="شهادة تدريبية">
+                        TRAINING CERTIFICATE
+                    </span>
+
+                    <h2 data-en="Data Analytics"
+                        data-ar="تحليل البيانات">
+                        Data Analytics
+                    </h2>
+
+                    <span class="cert-subtitle"
+                          data-en="Guided Learning Experience – IBM SkillsBuild"
+                          data-ar="تجربة التعلم الموجه – IBM SkillsBuild">
+                        Guided Learning Experience – IBM SkillsBuild
+                    </span>
+
+                    <div class="cert-meta">
+                        <div class="cert-issuer">
+                            <span class="issuer-mark">IBM</span>
+                            <span class="issuer-name">SkillUp Online</span>
+                        </div>
+
+                        <span class="cert-date">20 Dec 2024</span>
+                    </div>
+
+                    <button class="cert-open-btn"
+                            data-pdf="files/IBM_Data_Analytics.pdf"
+                            data-title-en="Data Analytics – IBM SkillsBuild"
+                            data-title-ar="تحليل البيانات – IBM SkillsBuild">
+                        <i data-lucide="eye"></i>
+                        <span data-en="View Certificate" data-ar="عرض الشهادة">View Certificate</span>
+                    </button>
+
+                </div>
+            </article>
+
+
+            <!-- 6. SAUDI COUNCIL OF ENGINEERS -->
+
+            <article class="cert-card" data-category="other">
+
+                <button class="cert-preview"
+                        data-pdf="files/SCE_Membership.pdf"
+                        data-title-en="Saudi Council of Engineers Membership"
+                        data-title-ar="عضوية الهيئة السعودية للمهندسين">
+
+                    <iframe src="files/SCE_Membership.pdf#page=1&toolbar=0&navpanes=0"></iframe>
+
+                    <span class="preview-icon">
+                        <i data-lucide="maximize-2"></i>
+                    </span>
+                </button>
+
+                <div class="cert-info">
+
+                    <span class="cert-type"
+                          data-en="PROFESSIONAL MEMBERSHIP"
+                          data-ar="عضوية مهنية">
+                        PROFESSIONAL MEMBERSHIP
+                    </span>
+
+                    <h2 data-en="Specialist Membership"
+                        data-ar="عضوية أخصائي">
+                        Specialist Membership
+                    </h2>
+
+                    <span class="cert-subtitle"
+                          data-en="Management Information Systems"
+                          data-ar="نظم المعلومات الإدارية">
+                        Management Information Systems
+                    </span>
+
+                    <div class="cert-meta">
+                        <div class="cert-issuer">
+                            <span class="issuer-mark">SCE</span>
+                            <span class="issuer-name">Saudi Council of Engineers</span>
+                        </div>
+
+                        <span class="cert-date">01 Oct 2024</span>
+                    </div>
+
+                    <span class="cert-id">Membership No: 1074341</span>
+
+                    <span class="cert-id"
+                          data-en="Expired: 01 Oct 2025"
+                          data-ar="انتهت: 01 أكتوبر 2025">
+                        Expired: 01 Oct 2025
+                    </span>
+
+                    <button class="cert-open-btn"
+                            data-pdf="files/SCE_Membership.pdf"
+                            data-title-en="Saudi Council of Engineers Membership"
+                            data-title-ar="عضوية الهيئة السعودية للمهندسين">
+                        <i data-lucide="eye"></i>
+                        <span data-en="View Certificate" data-ar="عرض الشهادة">View Certificate</span>
+                    </button>
+
+                </div>
+            </article>
+
+
+            <!-- 7. TECHNICAL SUPPORT -->
+
+            <article class="cert-card" data-category="it">
+
+                <button class="cert-preview"
+                        data-pdf="files/Technical_Support.pdf"
+                        data-title-en="Technical Support and Digital User Services Management"
+                        data-title-ar="إدارة الدعم الفني والخدمة الرقمية للمستخدمين">
+
+                    <iframe src="files/Technical_Support.pdf#page=1&toolbar=0&navpanes=0"></iframe>
+
+                    <span class="preview-icon">
+                        <i data-lucide="maximize-2"></i>
+                    </span>
+                </button>
+
+                <div class="cert-info">
+
+                    <span class="cert-type"
+                          data-en="TRAINING CERTIFICATE"
+                          data-ar="شهادة تدريبية">
+                        TRAINING CERTIFICATE
+                    </span>
+
+                    <h2 data-en="Technical Support Management"
+                        data-ar="إدارة الدعم الفني">
+                        Technical Support Management
+                    </h2>
+
+                    <span class="cert-subtitle"
+                          data-en="Digital User Services Management"
+                          data-ar="إدارة الخدمة الرقمية للمستخدمين">
+                        Digital User Services Management
+                    </span>
+
+                    <div class="cert-meta">
+                        <div class="cert-issuer">
+                            <span class="issuer-mark" style="color:#278c89;">SA</span>
+                            <span class="issuer-name">Skills Accelerator</span>
+                        </div>
+
+                        <span class="cert-date">01 Dec 2026</span>
+                    </div>
+
+                    <span class="cert-id"
+                          data-en="12 Accredited Hours"
+                          data-ar="12 ساعة معتمدة">
+                        12 Accredited Hours
+                    </span>
+
+                    <button class="cert-open-btn"
+                            data-pdf="files/Technical_Support.pdf"
+                            data-title-en="Technical Support and Digital User Services Management"
+                            data-title-ar="إدارة الدعم الفني والخدمة الرقمية للمستخدمين">
+                        <i data-lucide="eye"></i>
+                        <span data-en="View Certificate" data-ar="عرض الشهادة">View Certificate</span>
+                    </button>
+
+                </div>
+            </article>
+
+        </div>
+
+
+        <!-- BACK -->
+
+        <div class="cert-back">
+            <a href="index.html#resume">
+                <i data-lucide="arrow-left"></i>
+                <span data-en="Back to Portfolio"
+                      data-ar="العودة إلى الموقع">
+                    Back to Portfolio
+                </span>
+            </a>
+        </div>
+
+    </main>
+
+
+    <!-- PDF MODAL -->
+
+    <div class="cert-modal" id="cert-modal">
+
+        <div class="cert-modal-content">
+
+            <div class="cert-modal-header">
+                <strong id="modal-title">Certificate</strong>
+
+                <button class="cert-modal-close"
+                        id="modal-close"
+                        aria-label="Close">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <iframe id="modal-pdf" title="Certificate PDF"></iframe>
+
+        </div>
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // LANGUAGE
+
+        let currentLanguage =
+            localStorage.getItem("portfolioLanguage") || "en";
+
+        function setLanguage(language) {
+
+            currentLanguage = language;
+
+            document.documentElement.lang = language;
+
+            document.documentElement.dir =
+                language === "ar" ? "rtl" : "ltr";
+
+            document.title = language === "ar"
+                ? "الشهادات والدورات | سامي الأسلمي"
+                : "Certifications | Sami Alaslami";
+
+            document.querySelectorAll("[data-en][data-ar]")
+                .forEach(element => {
+                    element.textContent =
+                        element.getAttribute(`data-${language}`);
+                });
+
+            localStorage.setItem("portfolioLanguage", language);
+        }
+
+
+        document.getElementById("language-toggle")
+            .addEventListener("click", () => {
+                setLanguage(
+                    currentLanguage === "en" ? "ar" : "en"
+                );
+            });
+
+
+        // THEME
+
+        const themeButton =
+            document.getElementById("theme-toggle");
+
+        function updateThemeIcon() {
+
+            const isDark =
+                document.body.classList.contains("dark-mode");
+
+            themeButton.innerHTML = isDark
+                ? '<i data-lucide="sun"></i>'
+                : '<i data-lucide="moon"></i>';
+
+            lucide.createIcons();
+        }
+
+        function setTheme(dark) {
+
+            document.body.classList.toggle("dark-mode", dark);
+
+            localStorage.setItem(
+                "portfolioTheme",
+                dark ? "dark" : "light"
+            );
+
+            updateThemeIcon();
+        }
+
+        themeButton.addEventListener("click", () => {
+            setTheme(
+                !document.body.classList.contains("dark-mode")
+            );
+        });
+
+
+        // FILTERS
+
+        const filterButtons =
+            document.querySelectorAll(".cert-filter");
+
+        const certificateCards =
+            document.querySelectorAll(".cert-card");
+
+        filterButtons.forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                filterButtons.forEach(item =>
+                    item.classList.remove("active")
+                );
+
+                button.classList.add("active");
+
+                const filter = button.dataset.filter;
+
+                certificateCards.forEach(card => {
+
+                    const matches =
+                        filter === "all" ||
+                        card.dataset.category === filter;
+
+                    card.style.display = matches ? "flex" : "none";
+                });
+            });
+        });
+
+
+        // PDF MODAL
+
+        const modal =
+            document.getElementById("cert-modal");
+
+        const modalPDF =
+            document.getElementById("modal-pdf");
+
+        const modalTitle =
+            document.getElementById("modal-title");
+
+        const modalClose =
+            document.getElementById("modal-close");
+
+        function openCertificate(button) {
+
+            const pdf = button.dataset.pdf;
+
+            const title =
+                button.getAttribute(`data-title-${currentLanguage}`);
+
+            modalPDF.src = pdf;
+
+            modalTitle.textContent = title || "Certificate";
+
+            modal.classList.add("open");
+
+            document.body.style.overflow = "hidden";
+        }
+
+        document.querySelectorAll("[data-pdf]")
+            .forEach(button => {
+                button.addEventListener("click", () => {
+                    openCertificate(button);
+                });
+            });
+
+        function closeCertificate() {
+
+            modal.classList.remove("open");
+
+            modalPDF.src = "";
+
+            document.body.style.overflow = "";
+        }
+
+        modalClose.addEventListener("click", closeCertificate);
+
+        modal.addEventListener("click", event => {
+            if (event.target === modal) {
+                closeCertificate();
+            }
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") {
+                closeCertificate();
+            }
+        });
+
+
+        // SCROLL ANIMATION
+
+        const observer = new IntersectionObserver(entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("is-visible");
+
+                    observer.unobserve(entry.target);
+                }
+            });
+
+        }, {
+            threshold: 0.08
+        });
+
+        certificateCards.forEach(card => {
+            observer.observe(card);
+        });
+
+
+        // INITIALIZE
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const savedLanguage =
+                localStorage.getItem("portfolioLanguage") || "en";
+
+            setLanguage(savedLanguage);
+
+            const savedTheme =
+                localStorage.getItem("portfolioTheme") === "dark";
+
+            document.body.classList.toggle("dark-mode", savedTheme);
+
+            lucide.createIcons();
+
+            updateThemeIcon();
+        });
+
+    </script>
+
+</body>
+</html>

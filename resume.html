@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>السير الذاتية | Sami Alaslami</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Resume page */
+
+        .resumes-page {
+            min-height: 100vh;
+            padding: 70px 6% 90px;
+        }
+
+        .resumes-heading {
+            text-align: center;
+            margin: 30px auto 55px;
+        }
+
+        .resumes-heading .section-label {
+            color: var(--olive, #85865d);
+            letter-spacing: 2px;
+            font-size: .85rem;
+        }
+
+        .resumes-heading h1 {
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            margin: 15px 0;
+        }
+
+        .resumes-heading p {
+            color: var(--text-secondary, #999080);
+            font-size: 1rem;
+        }
+
+        .resumes-grid {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            align-items: stretch;
+        }
+
+        .resume-card {
+            padding: 16px;
+            border-radius: 20px;
+            background: var(--card-bg, rgba(255,255,255,.55));
+            border: 1px solid var(--border-color, rgba(130,125,90,.15));
+            box-shadow: 0 12px 35px rgba(70,60,40,.06);
+            transition: transform .3s ease, box-shadow .3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .resume-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 38px rgba(70,60,40,.12);
+        }
+
+        .resume-preview {
+            width: 100%;
+            height: 390px;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #fff;
+            border: 1px solid rgba(120,110,80,.12);
+        }
+
+        .resume-preview iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            background: white;
+        }
+
+        .resume-card-info {
+            padding: 20px 5px 5px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .resume-card-info h2 {
+            font-size: 1.2rem;
+            margin: 0 0 7px;
+        }
+
+        .resume-card-info p {
+            color: var(--text-secondary, #999080);
+            font-size: .85rem;
+            margin: 0 0 18px;
+        }
+
+        .resume-download {
+            margin-top: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            padding: 13px 15px;
+            border-radius: 12px;
+            background: var(--olive, #85865d);
+            color: white;
+            text-decoration: none;
+            font-size: .92rem;
+            font-weight: 600;
+            transition: opacity .25s ease, transform .25s ease;
+        }
+
+        .resume-download:hover {
+            opacity: .88;
+            transform: translateY(-2px);
+        }
+
+        .resume-download svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .resume-back {
+            display: flex;
+            justify-content: center;
+            margin-top: 55px;
+        }
+
+        .resume-back a {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 12px 22px;
+            border: 1px solid var(--border-color, rgba(130,125,90,.25));
+            border-radius: 12px;
+            color: inherit;
+            text-decoration: none;
+            transition: background .25s ease;
+        }
+
+        .resume-back a:hover {
+            background: var(--card-bg, rgba(255,255,255,.5));
+        }
+
+        /* Dark mode */
+
+        body.dark-mode .resume-card {
+            background: rgba(255,255,255,.035);
+            border-color: rgba(190,145,224,.13);
+            box-shadow: 0 12px 35px rgba(0,0,0,.16);
+        }
+
+        body.dark-mode .resume-card:hover {
+            box-shadow: 0 18px 38px rgba(125,70,160,.13);
+        }
+
+        body.dark-mode .resume-preview {
+            border-color: rgba(190,145,224,.18);
+        }
+
+        body.dark-mode .resume-download {
+            background: #7950a0;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 900px) {
+            .resumes-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .resumes-page {
+                padding: 45px 5% 65px;
+            }
+
+            .resumes-grid {
+                grid-template-columns: 1fr;
+                max-width: 390px;
+            }
+
+            .resume-preview {
+                height: 460px;
+            }
+
+            .resumes-heading {
+                margin-bottom: 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-container">
+
+            <a href="index.html" class="brand">
+                <img src="images/profile.png"
+                     alt="Sami Alaslami"
+                     class="profile-photo">
+
+                <span class="brand-name"
+                      data-en="Sami Alaslami"
+                      data-ar="سامي الأسلمي">
+                    سامي الأسلمي
+                </span>
+            </a>
+
+            <div class="header-controls">
+                <button id="theme-toggle"
+                        class="theme-toggle"
+                        aria-label="Toggle theme">
+                    <i data-lucide="moon"></i>
+                </button>
+
+                <button id="language-toggle"
+                        class="language-toggle"
+                        aria-label="Change language">
+                    <i data-lucide="globe"></i>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="resumes-page">
+
+        <div class="resumes-heading">
+            <span class="section-label"
+                  data-en="PROFESSIONAL DOCUMENTS"
+                  data-ar="مسيرتي المهنية">
+                مسيرتي المهنية
+            </span>
+
+            <h1 data-en="My Resumes"
+                data-ar="السير الذاتية">
+                السير الذاتية
+            </h1>
+
+            <p data-en="Choose the resume that matches your career path."
+               data-ar="اختر السيرة الذاتية المناسبة للمسار المهني الذي تستهدفه.">
+                اختر السيرة الذاتية المناسبة للمسار المهني الذي تستهدفه.
+            </p>
+        </div>
+
+        <div class="resumes-grid">
+
+            <!-- IT Resume -->
+            <article class="resume-card">
+
+                <div class="resume-preview">
+                    <iframe
+                        src="files/Sami_Alaslami_IT.pdf#page=1&view=FitH&toolbar=0"
+                        title="IT Resume Preview">
+                    </iframe>
+                </div>
+
+                <div class="resume-card-info">
+                    <h2 data-en="Information Technology"
+                        data-ar="تقنية المعلومات">
+                        تقنية المعلومات
+                    </h2>
+
+                    <p>IT Support | IT Operations</p>
+
+                    <a class="resume-download"
+                       href="files/Sami_Alaslami_IT.pdf"
+                       download>
+                        <i data-lucide="download"></i>
+                        <span data-en="Download PDF"
+                              data-ar="تحميل PDF">
+                            تحميل PDF
+                        </span>
+                    </a>
+                </div>
+
+            </article>
+
+            <!-- Data Analytics Resume -->
+            <article class="resume-card">
+
+                <div class="resume-preview">
+                    <iframe
+                        src="files/Sami_Alaslami_Data_Analytics.pdf#page=1&view=FitH&toolbar=0"
+                        title="Data Analytics Resume Preview">
+                    </iframe>
+                </div>
+
+                <div class="resume-card-info">
+                    <h2 data-en="Data Analytics"
+                        data-ar="تحليل البيانات">
+                        تحليل البيانات
+                    </h2>
+
+                    <p>Data Analysis | Business Intelligence</p>
+
+                    <a class="resume-download"
+                       href="files/Sami_Alaslami_Data_Analytics.pdf"
+                       download>
+                        <i data-lucide="download"></i>
+                        <span data-en="Download PDF"
+                              data-ar="تحميل PDF">
+                            تحميل PDF
+                        </span>
+                    </a>
+                </div>
+
+            </article>
+
+            <!-- Project Management Resume -->
+            <article class="resume-card">
+
+                <div class="resume-preview">
+                    <iframe
+                        src="files/Sami_Alaslami_Project_Management.pdf#page=1&view=FitH&toolbar=0"
+                        title="Project Management Resume Preview">
+                    </iframe>
+                </div>
+
+                <div class="resume-card-info">
+                    <h2 data-en="Project Management"
+                        data-ar="إدارة المشاريع">
+                        إدارة المشاريع
+                    </h2>
+
+                    <p>Project Coordination | PMO</p>
+
+                    <a class="resume-download"
+                       href="files/Sami_Alaslami_Project_Management.pdf"
+                       download>
+                        <i data-lucide="download"></i>
+                        <span data-en="Download PDF"
+                              data-ar="تحميل PDF">
+                            تحميل PDF
+                        </span>
+                    </a>
+                </div>
+
+            </article>
+
+        </div>
+
+        <div class="resume-back">
+            <a href="index.html#resume">
+                <i data-lucide="arrow-right"></i>
+                <span data-en="Back to Portfolio"
+                      data-ar="العودة إلى الموقع">
+                    العودة إلى الموقع
+                </span>
+            </a>
+        </div>
+
+    </main>
+
+    <script>
+        
+// Language
+let currentLanguage =
+    localStorage.getItem("portfolioLanguage") || "ar";
+
+function setLanguage(language) {
+    currentLanguage = language;
+
+    document.documentElement.lang = language;
+    document.documentElement.dir =
+        language === "ar" ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-en][data-ar]")
+        .forEach(element => {
+            element.textContent =
+                element.getAttribute(`data-${language}`);
+        });
+
+    document.title = language === "ar"
+        ? "السير الذاتية | سامي الأسلمي"
+        : "Resumes | Sami Alaslami";
+
+    localStorage.setItem("portfolioLanguage", language);
+}
+
+document.getElementById("language-toggle")
+    .addEventListener("click", () => {
+        setLanguage(currentLanguage === "ar" ? "en" : "ar");
+    });
+
+
+// Theme
+function setTheme(dark) {
+    document.body.classList.toggle("dark-mode", dark);
+
+    localStorage.setItem(
+        "portfolioTheme",
+        dark ? "dark" : "light"
+    );
+
+    updateThemeIcon();
+}
+
+function updateThemeIcon() {
+    const button = document.getElementById("theme-toggle");
+
+    button.innerHTML = document.body.classList.contains("dark-mode")
+        ? '<i data-lucide="sun"></i>'
+        : '<i data-lucide="moon"></i>';
+
+    lucide.createIcons();
+}
+
+document.getElementById("theme-toggle")
+    .addEventListener("click", () => {
+        setTheme(!document.body.classList.contains("dark-mode"));
+    });
+
+
+// Initialize
+document.addEventListener("DOMContentLoaded", () => {
+
+    // Read the homepage language
+    const savedLanguage =
+        localStorage.getItem("portfolioLanguage") || "ar";
+
+    setLanguage(savedLanguage);
+
+    // Read the homepage theme
+    const savedTheme =
+        localStorage.getItem("portfolioTheme") === "dark";
+
+    setTheme(savedTheme);
+
+    lucide.createIcons();
+});
+
+    </script>
+
+</body>
+</html>
