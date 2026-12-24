@@ -3155,7 +3155,7 @@ body.home-page.dark-mode {
 
 @media (max-width: 768px) {
     body.home-page.dark-mode {
-        background-attachment: scroll !important;
+        background-attachment: fixed !important;
     }
 }
 
@@ -4826,7 +4826,7 @@ html[lang="en"] .awn-page .main-nav {
         background-size: 100% auto !important;
         background-position: center top !important;
         background-repeat: no-repeat !important;
-        background-attachment: scroll !important;
+        background-attachment: fixed !important;
     }
 
     body.home-page.dark-mode {
