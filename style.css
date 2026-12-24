@@ -4821,22 +4821,28 @@ html[lang="en"] .awn-page .main-nav {
 
     body.home-page:not(.dark-mode) {
         background-image:
-            linear-gradient(rgba(25, 23, 17, 0.45), rgba(25, 23, 17, 0.45)),
-            url("images/asir-day-mobile.webp") !important;
-        background-size: cover !important;
-        background-position: center center !important;
-        background-repeat: no-repeat !important;
-        background-attachment: fixed !important;
+            linear-gradient(
+                rgba(25, 23, 17, 0.52),
+                rgba(25, 23, 17, 0.52)
+            ),
+            url("images/asir-day-mobile.webp");
+
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
     }
 
     body.home-page.dark-mode {
         background-image:
-            linear-gradient(rgba(5, 5, 14, 0.42), rgba(5, 5, 14, 0.42)),
-            url("images/asir-night-mobile.webp") !important;
-        background-size: cover !important;
-        background-position: center center !important;
-        background-repeat: no-repeat !important;
-        background-attachment: fixed !important;
+            linear-gradient(
+                rgba(5, 5, 14, 0.42),
+                rgba(5, 5, 14, 0.42)
+            ),
+            url("images/asir-night-mobile.webp");
+
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
     }
 
 }
