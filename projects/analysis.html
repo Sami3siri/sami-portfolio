@@ -1,0 +1,1397 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Retail Sales Analysis | Sami Alaslami</title>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* ANALYSIS PAGE */
+
+        .analysis-main {
+            width: min(1180px, 90%);
+            margin: auto;
+            padding: 65px 0 90px;
+        }
+
+        .analysis-hero {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            align-items: center;
+            gap: 55px;
+            min-height: 430px;
+            padding: 35px 0 70px;
+        }
+
+        .analysis-eyebrow,
+        .analysis-label {
+            display: inline-block;
+            color: var(--primary-color, #8b7654);
+            font-size: .78rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 18px;
+        }
+
+        .analysis-hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.4rem);
+            line-height: 1.15;
+            margin: 0 0 22px;
+            max-width: 700px;
+        }
+
+        .analysis-hero p,
+        .analysis-section-intro {
+            line-height: 1.9;
+            opacity: .78;
+            max-width: 650px;
+        }
+
+        .analysis-hero-visual {
+            position: relative;
+            min-height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .analysis-visual-card {
+            width: 100%;
+            max-width: 450px;
+            padding: 28px;
+            border: 1px solid rgba(128,128,128,.2);
+            border-radius: 22px;
+            background: rgba(128,128,128,.07);
+            box-shadow: 0 20px 55px rgba(0,0,0,.08);
+            transform: rotate(-2deg);
+        }
+
+        .analysis-visual-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+
+        .analysis-visual-top span {
+            font-size: .8rem;
+            opacity: .7;
+        }
+
+        .analysis-mini-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .analysis-mini-stat {
+            padding: 18px;
+            border-radius: 13px;
+            background: rgba(128,128,128,.09);
+        }
+
+        .analysis-mini-stat strong {
+            display: block;
+            font-size: 1.35rem;
+            margin-bottom: 7px;
+        }
+
+        .analysis-mini-stat small {
+            opacity: .65;
+        }
+
+        .analysis-bars {
+            height: 95px;
+            display: flex;
+            align-items: end;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .analysis-bars span {
+            flex: 1;
+            border-radius: 5px 5px 0 0;
+            background: #8c7855;
+            opacity: .8;
+        }
+
+        .analysis-bars span:nth-child(1) { height: 42%; }
+        .analysis-bars span:nth-child(2) { height: 70%; }
+        .analysis-bars span:nth-child(3) { height: 55%; }
+        .analysis-bars span:nth-child(4) { height: 90%; }
+        .analysis-bars span:nth-child(5) { height: 65%; }
+        .analysis-bars span:nth-child(6) { height: 80%; }
+
+        .analysis-section {
+            padding: 75px 0;
+            border-top: 1px solid rgba(128,128,128,.18);
+        }
+
+        .analysis-section h2 {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            margin: 0 0 15px;
+        }
+
+        .analysis-section-heading {
+            margin-bottom: 35px;
+        }
+
+        /* KPI CARDS */
+
+        .analysis-kpis {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 35px;
+        }
+
+        .analysis-kpi {
+            padding: 24px 20px;
+            border: 1px solid rgba(128,128,128,.2);
+            border-radius: 16px;
+            background: rgba(128,128,128,.055);
+        }
+
+        .analysis-kpi span {
+            display: block;
+            font-size: .85rem;
+            opacity: .7;
+            margin-bottom: 15px;
+        }
+
+        .analysis-kpi strong {
+            font-size: clamp(1.25rem, 2vw, 1.8rem);
+            display: block;
+        }
+
+        /* DATA COMPARISON */
+
+        .analysis-data-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .analysis-data-card {
+            border: 1px solid rgba(128,128,128,.2);
+            border-radius: 17px;
+            overflow: hidden;
+            background: rgba(128,128,128,.04);
+        }
+
+        .analysis-data-card img {
+            width: 100%;
+            display: block;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            object-position: top;
+            background: rgba(128,128,128,.1);
+        }
+
+        .analysis-data-info {
+            padding: 22px;
+        }
+
+        .analysis-data-info h3 {
+            margin: 0 0 10px;
+        }
+
+        .analysis-data-info p {
+            line-height: 1.8;
+            opacity: .72;
+            font-size: .92rem;
+        }
+
+        .analysis-tag {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: .75rem;
+            background: rgba(128,128,128,.12);
+        }
+
+        /* CLEANING */
+
+        .analysis-cleaning-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 30px;
+        }
+
+        .analysis-cleaning-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px;
+            border: 1px solid rgba(128,128,128,.18);
+            border-radius: 14px;
+            background: rgba(128,128,128,.045);
+        }
+
+        .analysis-cleaning-item i {
+            color: #8c7855;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .analysis-cleaning-item h3 {
+            font-size: 1rem;
+            margin: 0 0 7px;
+        }
+
+        .analysis-cleaning-item p {
+            margin: 0;
+            font-size: .88rem;
+            line-height: 1.7;
+            opacity: .7;
+        }
+
+        /* PROCESS */
+
+        .analysis-process {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .analysis-process-item {
+            padding: 20px 16px;
+            border-top: 2px solid #8c7855;
+            background: rgba(128,128,128,.055);
+            border-radius: 0 0 12px 12px;
+        }
+
+        .analysis-process-item span {
+            font-size: 1.4rem;
+            font-weight: 700;
+            opacity: .55;
+        }
+
+        .analysis-process-item h3 {
+            font-size: .95rem;
+            margin: 16px 0 8px;
+        }
+
+        .analysis-process-item p {
+            font-size: .82rem;
+            line-height: 1.6;
+            opacity: .7;
+        }
+
+        /* INSIGHTS */
+
+        .analysis-insights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 30px;
+        }
+
+        .analysis-insight {
+            padding: 25px;
+            border: 1px solid rgba(128,128,128,.18);
+            border-radius: 15px;
+            background: rgba(128,128,128,.045);
+        }
+
+        .analysis-insight span {
+            font-size: .8rem;
+            opacity: .55;
+            font-weight: 700;
+        }
+
+        .analysis-insight h3 {
+            margin: 12px 0;
+            font-size: 1.1rem;
+        }
+
+        .analysis-insight p {
+            margin: 0;
+            line-height: 1.75;
+            opacity: .72;
+            font-size: .9rem;
+        }
+
+        /* DASHBOARD PLACEHOLDER */
+
+        .analysis-dashboard-placeholder {
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 14px;
+            border: 1px dashed rgba(128,128,128,.4);
+            border-radius: 18px;
+            background: rgba(128,128,128,.045);
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .analysis-dashboard-placeholder i {
+            width: 45px;
+            height: 45px;
+            opacity: .55;
+        }
+
+        .analysis-dashboard-placeholder p {
+            opacity: .65;
+            max-width: 450px;
+            line-height: 1.7;
+        }
+
+        /* TOOLS */
+
+        .analysis-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 25px;
+        }
+
+        .analysis-tool {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 20px;
+            border: 1px solid rgba(128,128,128,.2);
+            border-radius: 12px;
+            background: rgba(128,128,128,.05);
+        }
+
+        .analysis-tool i {
+            width: 19px;
+            height: 19px;
+            color: #8c7855;
+        }
+
+        .analysis-conclusion {
+            padding: 30px;
+            border-radius: 17px;
+            background: rgba(128,128,128,.07);
+            border-inline-start: 3px solid #8c7855;
+            line-height: 1.9;
+            margin-top: 25px;
+        }
+
+        .analysis-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 35px;
+            text-decoration: none;
+        }
+
+        @media (max-width: 900px) {
+            .analysis-hero {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .analysis-hero-visual {
+                min-height: 270px;
+            }
+
+            .analysis-kpis {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .analysis-process {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .analysis-main {
+                width: 90%;
+                padding-top: 35px;
+            }
+
+            .analysis-data-grid,
+            .analysis-cleaning-grid,
+            .analysis-insights {
+                grid-template-columns: 1fr;
+            }
+
+            .analysis-process {
+                grid-template-columns: 1fr;
+            }
+
+            .analysis-section {
+                padding: 50px 0;
+            }
+
+            .analysis-kpi {
+                padding: 17px 13px;
+            }
+
+            .analysis-visual-card {
+                padding: 20px;
+            }
+        }
+        .analysis-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 16px;
+    padding: 11px 17px;
+    border-radius: 9px;
+    background: #8c7855;
+    color: #fff;
+    text-decoration: none;
+    font-size: .85rem;
+    font-weight: 600;
+    transition: .25s ease;
+}
+
+.analysis-download:hover {
+    opacity: .85;
+    transform: translateY(-2px);
+}
+
+.analysis-download i {
+    width: 17px;
+    height: 17px;
+}
+
+/* =================================
+   ANALYSIS PAGE — THEME COLORS
+================================= */
+
+/* Light Mode */
+.analysis-page {
+    --analysis-accent: #78834B;
+    --analysis-accent-hover: #68733E;
+    --analysis-accent-text: #FFFFFF;
+    --analysis-heading: #493D30;
+    --analysis-border: rgba(73, 61, 48, 0.16);
+    --analysis-surface: rgba(120, 131, 75, 0.07);
+}
+
+/* Dark Mode */
+.analysis-page.dark-mode {
+    --analysis-accent: #A78BCB;
+    --analysis-accent-hover: #B99FDC;
+    --analysis-accent-text: #21182B;
+    --analysis-heading: #F1E9E0;
+    --analysis-border: rgba(213, 195, 231, 0.17);
+    --analysis-surface: rgba(167, 139, 203, 0.09);
+}
+
+/* Section Labels */
+.analysis-page .analysis-eyebrow,
+.analysis-page .analysis-label {
+    color: var(--analysis-accent);
+}
+
+/* Main Headings */
+.analysis-page .analysis-hero h1,
+.analysis-page .analysis-section h2,
+.analysis-page .analysis-data-info h3,
+.analysis-page .analysis-insight h3 {
+    color: var(--analysis-heading);
+}
+
+/* Dashboard Chart */
+.analysis-page .analysis-bars span {
+    background: var(--analysis-accent);
+}
+
+/* Cards and Borders */
+.analysis-page .analysis-visual-card,
+.analysis-page .analysis-kpi,
+.analysis-page .analysis-data-card,
+.analysis-page .analysis-cleaning-item,
+.analysis-page .analysis-process-item,
+.analysis-page .analysis-insight,
+.analysis-page .analysis-dashboard-placeholder,
+.analysis-page .analysis-tool,
+.analysis-page .analysis-conclusion {
+    border-color: var(--analysis-border);
+}
+
+.analysis-page .analysis-mini-stat,
+.analysis-page .analysis-kpi,
+.analysis-page .analysis-cleaning-item,
+.analysis-page .analysis-process-item,
+.analysis-page .analysis-insight,
+.analysis-page .analysis-tool,
+.analysis-page .analysis-conclusion {
+    background-color: var(--analysis-surface);
+}
+
+/* Process Timeline */
+.analysis-page .analysis-process-item {
+    border-top-color: var(--analysis-accent);
+}
+
+/* Icons */
+.analysis-page .analysis-cleaning-item i,
+.analysis-page .analysis-tool i {
+    color: var(--analysis-accent);
+}
+
+/* Download Buttons */
+.analysis-page .analysis-download {
+    background: var(--analysis-accent);
+    color: var(--analysis-accent-text);
+}
+
+.analysis-page .analysis-download:hover {
+    background: var(--analysis-accent-hover);
+    opacity: 1;
+}
+
+/* Tags */
+.analysis-page .analysis-tag {
+    background: var(--analysis-surface);
+    color: var(--analysis-heading);
+}
+
+/* Back Link */
+.analysis-page .analysis-back {
+    color: var(--analysis-accent);
+}
+/* Microsoft App Logos */
+.analysis-brand-logo {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.analysis-tool .analysis-brand-logo {
+    width: 30px;
+    height: 30px;
+}
+/* Fix Excel logo inside download buttons */
+.analysis-download .analysis-brand-logo {
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px;
+    max-width: 22px;
+    flex: 0 0 22px;
+    object-fit: contain;
+    display: inline-block;
+}
+.analysis-dashboard-preview {
+    width: 100%;
+    max-height: 650px;
+    object-fit: contain;
+    border-radius: 12px;
+    display: block;
+    cursor: zoom-in;
+}
+    </style>
+</head>
+
+<body class="analysis-page">
+
+<header class="site-header">
+    <div class="header-container">
+
+        <a href="../index.html" class="brand">
+            <img src="../images/profile.png"
+                 alt="Sami Alaslami"
+                 class="profile-photo">
+
+            <span class="brand-name"
+                  data-en="Sami Alaslami"
+                  data-ar="سامي الأسلمي">
+                Sami Alaslami
+            </span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="../index.html"
+               data-en="Home"
+               data-ar="الرئيسية">Home</a>
+
+            <a href="#overview"
+               data-en="Overview"
+               data-ar="نبذة">Overview</a>
+
+            <a href="#data"
+               data-en="Data"
+               data-ar="البيانات">Data</a>
+
+            <a href="#insights"
+               data-en="Insights"
+               data-ar="النتائج">Insights</a>
+
+            <a href="#dashboard"
+               data-en="Dashboard"
+               data-ar="لوحة المعلومات">Dashboard</a>
+        </nav>
+
+        <div class="header-controls">
+            <button id="language-toggle"
+                    class="icon-button"
+                    aria-label="Change language">
+                <i data-lucide="globe"></i>
+            </button>
+
+            <button id="theme-toggle"
+                    class="icon-button"
+                    aria-label="Change theme">
+                <i data-lucide="moon"></i>
+            </button>
+        </div>
+
+    </div>
+</header>
+
+
+<main class="analysis-main">
+
+    <!-- HERO -->
+
+    <section class="analysis-hero">
+
+        <div>
+            <span class="analysis-eyebrow"
+                  data-en="DATA ANALYTICS PROJECT"
+                  data-ar="مشروع تحليل البيانات">
+                DATA ANALYTICS PROJECT
+            </span>
+
+            <h1
+                data-en="Retail Sales Performance Analysis"
+                data-ar="تحليل أداء مبيعات التجزئة">
+                Retail Sales Performance Analysis
+            </h1>
+
+            <p
+                data-en="An end-to-end retail sales analysis project focused on data quality, cleaning, validation, business insights, and performance reporting."
+                data-ar="مشروع متكامل لتحليل مبيعات التجزئة، يركز على جودة البيانات وتنظيفها والتحقق منها واستخراج الرؤى وإعداد تقارير الأداء.">
+                An end-to-end retail sales analysis project focused on data quality, cleaning, validation, business insights, and performance reporting.
+            </p>
+        </div>
+
+        <div class="analysis-hero-visual">
+
+            <div class="analysis-visual-card">
+
+                <div class="analysis-visual-top">
+                    <strong>Sales Overview</strong>
+                    <i data-lucide="chart-no-axes-combined"></i>
+                </div>
+
+                <div class="analysis-mini-stats">
+
+                    <div class="analysis-mini-stat">
+                        <strong>26.30M</strong>
+                        <small>Total Sales</small>
+                    </div>
+
+                    <div class="analysis-mini-stat">
+                        <strong>10K</strong>
+                        <small>Total Orders</small>
+                    </div>
+
+                </div>
+
+                <div class="analysis-bars">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- OVERVIEW -->
+
+    <section class="analysis-section" id="overview">
+
+        <div class="analysis-section-heading">
+
+            <span class="analysis-label"
+                  data-en="01 — PROJECT OVERVIEW"
+                  data-ar="01 — نظرة عامة على المشروع">
+                01 — PROJECT OVERVIEW
+            </span>
+
+            <h2 data-en="About the Project"
+                data-ar="عن المشروع">
+                About the Project
+            </h2>
+
+            <p class="analysis-section-intro"
+               data-en="The objective was to transform raw retail sales data into a clean and decision-ready analytical output. The project examines sales performance across cities, products, categories, months, and payment methods."
+               data-ar="يهدف المشروع إلى تحويل بيانات مبيعات التجزئة الخام إلى بيانات منظمة وجاهزة للتحليل واتخاذ القرار، مع دراسة أداء المبيعات حسب المدن والمنتجات والفئات والأشهر وطرق الدفع.">
+                The objective was to transform raw retail sales data into a clean and decision-ready analytical output.
+            </p>
+
+        </div>
+
+        <div class="analysis-kpis">
+
+            <div class="analysis-kpi">
+                <span data-en="Total Sales"
+                      data-ar="إجمالي المبيعات">Total Sales</span>
+                <strong>26.30M</strong>
+            </div>
+
+            <div class="analysis-kpi">
+                <span data-en="Total Orders"
+                      data-ar="إجمالي الطلبات">Total Orders</span>
+                <strong>10,000</strong>
+            </div>
+
+            <div class="analysis-kpi">
+                <span data-en="Total Quantity"
+                      data-ar="إجمالي الكميات">Total Quantity</span>
+                <strong>26,578</strong>
+            </div>
+
+            <div class="analysis-kpi">
+                <span data-en="Average Order Value"
+                      data-ar="متوسط قيمة الطلب">Average Order Value</span>
+                <strong>2,629.72</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DATA -->
+
+    <section class="analysis-section" id="data">
+
+        <div class="analysis-section-heading">
+
+            <span class="analysis-label"
+                  data-en="02 — DATA PREPARATION"
+                  data-ar="02 — تجهيز البيانات">
+                02 — DATA PREPARATION
+            </span>
+
+            <h2 data-en="From Raw Data to Clean Data"
+                data-ar="من البيانات الخام إلى البيانات المنظفة">
+                From Raw Data to Clean Data
+            </h2>
+
+            <p class="analysis-section-intro"
+               data-en="The dataset was reviewed and prepared before analysis to improve consistency and reliability."
+               data-ar="تمت مراجعة مجموعة البيانات وتجهيزها قبل التحليل بهدف تحسين الاتساق والموثوقية.">
+                The dataset was reviewed and prepared before analysis.
+            </p>
+
+        </div>
+
+        <div class="analysis-data-grid">
+
+            <article class="analysis-data-card">
+
+                <img src="../images/retail-raw-data.png"
+                     alt="Raw retail sales data in Excel">
+
+                <div class="analysis-data-info">
+
+                    <h3 data-en="Raw Dataset"
+                        data-ar="البيانات الخام">
+                        Raw Dataset
+                    </h3>
+
+                    <p
+                        data-en="The original retail sales dataset before cleaning and standardization."
+                        data-ar="مجموعة بيانات مبيعات التجزئة الأصلية قبل التنظيف وتوحيد البيانات.">
+                        The original retail sales dataset before cleaning and standardization.
+                    </p>
+
+                    <span class="analysis-tag"
+      data-en="Before Cleaning"
+      data-ar="قبل التنظيف">
+    Before Cleaning
+</span>
+
+<a href="../files/01_Retail_Sales_Raw_Data.xlsx" download
+   class="analysis-download">
+    <img class="analysis-brand-logo"
+     src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Microsoft_Office_Excel_%282025%E2%80%93present%29.svg"
+     alt="Microsoft Excel">
+<i data-lucide="download"></i>
+    <span data-en="Download Raw Dataset"
+          data-ar="تحميل البيانات الخام">
+        Download Raw Dataset
+    </span>
+</a>
+
+                </div>
+
+            </article>
+
+
+            <article class="analysis-data-card">
+
+                <img src="../images/retail-cleaned-data.png"
+                     alt="Cleaned retail sales data in Excel">
+
+                <div class="analysis-data-info">
+
+                    <h3 data-en="Cleaned Dataset"
+                        data-ar="البيانات بعد التنظيف">
+                        Cleaned Dataset
+                    </h3>
+
+                    <p
+                        data-en="The prepared dataset after correcting inconsistencies, standardizing values, and removing duplicate records."
+                        data-ar="البيانات بعد معالجة الاختلافات وتوحيد القيم وإزالة السجلات المكررة.">
+                        The prepared dataset after correcting inconsistencies and removing duplicates.
+                    </p>
+
+                    <span class="analysis-tag"
+      data-en="After Cleaning"
+      data-ar="بعد التنظيف">
+    After Cleaning
+</span>
+
+<a href="../files/02_Retail_Sales_Analysis.xlsx" download
+   class="analysis-download">
+   <img class="analysis-brand-logo"
+     src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Microsoft_Office_Excel_%282025%E2%80%93present%29.svg"
+     alt="Microsoft Excel">
+<i data-lucide="download"></i>
+    <span data-en="Download Analysis File"
+          data-ar="تحميل ملف التحليل">
+        Download Analysis File
+    </span>
+</a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- CLEANING -->
+
+    <section class="analysis-section" id="cleaning">
+
+        <div class="analysis-section-heading">
+
+            <span class="analysis-label"
+                  data-en="03 — DATA QUALITY & CLEANING"
+                  data-ar="03 — جودة البيانات وتنظيفها">
+                03 — DATA QUALITY & CLEANING
+            </span>
+
+            <h2 data-en="Data Cleaning Process"
+                data-ar="عملية تنظيف البيانات">
+                Data Cleaning Process
+            </h2>
+
+            <p class="analysis-section-intro"
+               data-en="Several data quality issues were assessed and treated before the analysis."
+               data-ar="تم تقييم ومعالجة عدد من مشكلات جودة البيانات قبل البدء بالتحليل.">
+                Several data quality issues were assessed and treated before the analysis.
+            </p>
+
+        </div>
+
+        <div class="analysis-cleaning-grid">
+
+            <div class="analysis-cleaning-item">
+                <i data-lucide="copy-x"></i>
+                <div>
+                    <h3 data-en="Duplicate Records"
+                        data-ar="السجلات المكررة">Duplicate Records</h3>
+                    <p data-en="Removed duplicate records using Order_ID as the duplicate key."
+                       data-ar="إزالة السجلات المكررة بالاعتماد على رقم الطلب Order_ID.">
+                        Removed duplicate records using Order_ID.
+                    </p>
+                </div>
+            </div>
+
+            <div class="analysis-cleaning-item">
+                <i data-lucide="database"></i>
+                <div>
+                    <h3 data-en="Missing Values"
+                        data-ar="القيم المفقودة">Missing Values</h3>
+                    <p data-en="Retained missing values where the correct value could not be reliably inferred."
+                       data-ar="الإبقاء على القيم المفقودة التي تعذر تحديد قيمتها الصحيحة بشكل موثوق.">
+                        Retained missing values where the correct value could not be reliably inferred.
+                    </p>
+                </div>
+            </div>
+
+            <div class="analysis-cleaning-item">
+                <i data-lucide="calculator"></i>
+                <div>
+                    <h3 data-en="Invalid Quantity"
+                        data-ar="الكميات غير الصحيحة">Invalid Quantity</h3>
+                    <p data-en="Corrected zero and negative quantities using available sales and pricing context."
+                       data-ar="معالجة الكميات الصفرية والسالبة بالاستناد إلى بيانات المبيعات والأسعار المتاحة.">
+                        Corrected zero and negative quantities.
+                    </p>
+                </div>
+            </div>
+
+            <div class="analysis-cleaning-item">
+                <i data-lucide="tags"></i>
+                <div>
+                    <h3 data-en="Inconsistent Names"
+                        data-ar="اختلافات المسميات">Inconsistent Names</h3>
+                    <p data-en="Standardized city, product, and payment-method naming and capitalization."
+                       data-ar="توحيد مسميات المدن والمنتجات وطرق الدفع ومعالجة اختلاف الأحرف.">
+                        Standardized city, product, and payment-method names.
+                    </p>
+                </div>
+            </div>
+
+            <div class="analysis-cleaning-item">
+                <i data-lucide="calendar-days"></i>
+                <div>
+                    <h3 data-en="Date Formatting"
+                        data-ar="تنسيق التواريخ">Date Formatting</h3>
+                    <p data-en="Standardized Order Date to a consistent date format."
+                       data-ar="توحيد تنسيق تواريخ الطلبات لضمان اتساق البيانات.">
+                        Standardized Order Date formatting.
+                    </p>
+                </div>
+            </div>
+
+            <div class="analysis-cleaning-item">
+                <i data-lucide="check-check"></i>
+                <div>
+                    <h3 data-en="Data Validation"
+                        data-ar="التحقق من البيانات">Data Validation</h3>
+                    <p data-en="Validated the cleaned dataset to ensure consistency and remove duplicate Order IDs."
+                       data-ar="التحقق من اتساق البيانات بعد التنظيف والتأكد من عدم وجود أرقام طلبات مكررة.">
+                        Validated the cleaned dataset.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROCESS -->
+
+    <section class="analysis-section" id="process">
+
+        <div class="analysis-section-heading">
+
+            <span class="analysis-label"
+                  data-en="04 — PROJECT WORKFLOW"
+                  data-ar="04 — مراحل العمل">
+                04 — PROJECT WORKFLOW
+            </span>
+
+            <h2 data-en="Analysis Workflow"
+                data-ar="مراحل تنفيذ التحليل">
+                Analysis Workflow
+            </h2>
+
+        </div>
+
+        <div class="analysis-process">
+
+            <div class="analysis-process-item">
+                <span>01</span>
+                <h3 data-en="Data Quality"
+                    data-ar="جودة البيانات">Data Quality</h3>
+                <p data-en="Profile the raw data and document issues."
+                   data-ar="فحص البيانات الخام وتوثيق المشكلات.">
+                    Profile the raw data.
+                </p>
+            </div>
+
+            <div class="analysis-process-item">
+                <span>02</span>
+                <h3 data-en="Cleaning"
+                    data-ar="التنظيف">Cleaning</h3>
+                <p data-en="Correct, standardize, and remove duplicate records."
+                   data-ar="معالجة البيانات وتوحيدها وإزالة التكرارات.">
+                    Correct and standardize records.
+                </p>
+            </div>
+
+            <div class="analysis-process-item">
+                <span>03</span>
+                <h3 data-en="Validation"
+                    data-ar="التحقق">Validation</h3>
+                <p data-en="Confirm the cleaned data is consistent."
+                   data-ar="التأكد من اتساق البيانات بعد التنظيف.">
+                    Confirm data consistency.
+                </p>
+            </div>
+
+            <div class="analysis-process-item">
+                <span>04</span>
+                <h3 data-en="Analysis"
+                    data-ar="التحليل">Analysis</h3>
+                <p data-en="Calculate KPIs and compare business dimensions."
+                   data-ar="حساب المؤشرات ومقارنة أبعاد الأداء.">
+                    Calculate KPIs.
+                </p>
+            </div>
+
+            <div class="analysis-process-item">
+                <span>05</span>
+                <h3 data-en="Reporting"
+                    data-ar="التقارير">Reporting</h3>
+                <p data-en="Present findings through Power BI and recommendations."
+                   data-ar="عرض النتائج من خلال Power BI والتوصيات.">
+                    Present findings and recommendations.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- INSIGHTS -->
+
+    <section class="analysis-section" id="insights">
+
+        <div class="analysis-section-heading">
+
+            <span class="analysis-label"
+                  data-en="05 — BUSINESS INSIGHTS"
+                  data-ar="05 — الرؤى والتحليلات">
+                05 — BUSINESS INSIGHTS
+            </span>
+
+            <h2 data-en="Key Findings"
+                data-ar="أبرز النتائج">
+                Key Findings
+            </h2>
+
+            <p class="analysis-section-intro"
+               data-en="The analysis revealed several findings across the main business dimensions."
+               data-ar="كشف التحليل عن مجموعة من النتائج عبر أبعاد الأداء الرئيسية.">
+                The analysis revealed several findings across the main business dimensions.
+            </p>
+
+        </div>
+
+        <div class="analysis-insights">
+
+            <article class="analysis-insight">
+                <span>01 — CATEGORY</span>
+                <h3 data-en="Electronics Led Sales"
+                    data-ar="الإلكترونيات في صدارة المبيعات">
+                    Electronics Led Sales
+                </h3>
+                <p data-en="Electronics generated 41% of total sales, making it the top-performing category."
+                   data-ar="حققت فئة الإلكترونيات 41% من إجمالي المبيعات، لتكون الفئة الأعلى أداءً.">
+                    Electronics generated 41% of total sales.
+                </p>
+            </article>
+
+            <article class="analysis-insight">
+                <span>02 — PRODUCT</span>
+                <h3 data-en="Top-Selling Products"
+                    data-ar="المنتجات الأعلى مبيعًا">
+                    Top-Selling Products
+                </h3>
+                <p data-en="Refrigerator was the top-selling product by total sales, followed by Laptop."
+                   data-ar="جاء الثلاجة في المركز الأول من حيث إجمالي المبيعات، تلاه الحاسب المحمول.">
+                    Refrigerator was the top-selling product, followed by Laptop.
+                </p>
+            </article>
+
+            <article class="analysis-insight">
+                <span>03 — CITY</span>
+                <h3 data-en="City Performance"
+                    data-ar="أداء المدن">
+                    City Performance
+                </h3>
+                <p data-en="Makkah generated the highest total sales, while Riyadh recorded the lowest."
+                   data-ar="سجلت مكة المكرمة أعلى إجمالي للمبيعات، بينما سجلت الرياض الأقل.">
+                    Makkah recorded the highest sales, while Riyadh recorded the lowest.
+                </p>
+            </article>
+
+            <article class="analysis-insight">
+                <span>04 — MONTH</span>
+                <h3 data-en="Monthly Performance"
+                    data-ar="الأداء الشهري">
+                    Monthly Performance
+                </h3>
+                <p data-en="April recorded the highest monthly sales, while May recorded the lowest."
+                   data-ar="سجل شهر أبريل أعلى مبيعات شهرية، بينما سجل شهر مايو الأقل.">
+                    April recorded the highest monthly sales, while May recorded the lowest.
+                </p>
+            </article>
+
+            <article class="analysis-insight">
+                <span>05 — PAYMENT METHOD</span>
+                <h3 data-en="Payment Method Share"
+                    data-ar="حصة طرق الدفع">
+                    Payment Method Share
+                </h3>
+                <p data-en="Mada accounted for 25.54% of total sales."
+                   data-ar="استحوذت مدى على 25.54% من إجمالي المبيعات.">
+                    Mada accounted for 25.54% of total sales.
+                </p>
+            </article>
+
+        </div>
+
+        <div class="analysis-conclusion">
+            <strong data-en="Recommendation"
+                    data-ar="التوصية">
+                Recommendation
+            </strong>
+
+            <p data-en="Improve data entry quality by implementing mandatory data-entry fields and validation rules to reduce missing values in key fields such as Customer ID, City, and Payment Method."
+               data-ar="تحسين جودة إدخال البيانات من خلال جعل الحقول الأساسية إلزامية وإضافة قواعد للتحقق من صحة البيانات، للحد من القيم المفقودة في حقول مثل رقم العميل والمدينة وطريقة الدفع.">
+                Improve data entry quality by implementing mandatory data-entry fields and validation rules.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- DASHBOARD -->
+
+    <section class="analysis-section" id="dashboard">
+
+        <div class="analysis-section-heading">
+
+            <span class="analysis-label"
+                  data-en="06 — POWER BI REPORTING"
+                  data-ar="06 — تقارير POWER BI">
+                06 — POWER BI REPORTING
+            </span>
+
+            <h2 data-en="Interactive Dashboard"
+                data-ar="لوحة المعلومات التفاعلية">
+                Interactive Dashboard
+            </h2>
+
+            <p class="analysis-section-intro"
+               data-en="The final reporting layer was developed in Microsoft Power BI to present the main KPIs and business findings."
+               data-ar="تم إعداد طبقة التقارير النهائية باستخدام Microsoft Power BI لعرض مؤشرات الأداء الرئيسية ونتائج الأعمال.">
+                The final reporting layer was developed in Microsoft Power BI.
+            </p>
+
+        </div>
+
+        <div class="analysis-dashboard-placeholder">
+
+    <a href="../images/powerbi-dashboard.webp"
+       target="_blank"
+       rel="noopener noreferrer">
+        <img
+            src="../images/powerbi-dashboard.webp"
+            alt="Retail Sales Performance Power BI Dashboard"
+            class="analysis-dashboard-preview">
+    </a>
+
+    <a href="../files/Retail_Sales_Performance_Dashboard.pbix"
+       download
+       class="analysis-download">
+
+        <img class="analysis-brand-logo"
+             src="https://raw.githubusercontent.com/microsoft/PowerBI-Icons/main/SVG/Power-BI.svg"
+             alt="Microsoft Power BI">
+
+        <i data-lucide="download"></i>
+
+        <span data-en="Download Power BI File"
+              data-ar="تحميل ملف Power BI">
+            Download Power BI File
+        </span>
+    </a>
+
+</div>
+
+    </section>
+
+
+    <!-- TOOLS -->
+
+    <section class="analysis-section" id="tools">
+
+        <div class="analysis-section-heading">
+
+            <span class="analysis-label"
+                  data-en="07 — TOOLS & DELIVERABLES"
+                  data-ar="07 — الأدوات والمخرجات">
+                07 — TOOLS & DELIVERABLES
+            </span>
+
+            <h2 data-en="Tools Used"
+                data-ar="الأدوات المستخدمة">
+                Tools Used
+            </h2>
+
+        </div>
+
+        <div class="analysis-tools">
+
+    <div class="analysis-tool">
+        <img class="analysis-brand-logo"
+             src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Microsoft_Office_Excel_%282025%E2%80%93present%29.svg"
+             alt="Microsoft Excel">
+        <strong>Microsoft Excel</strong>
+    </div>
+
+    <div class="analysis-tool">
+        <img class="analysis-brand-logo"
+             src="https://raw.githubusercontent.com/microsoft/PowerBI-Icons/main/SVG/Power-BI.svg"
+             alt="Microsoft Power BI">
+        <strong>Microsoft Power BI</strong>
+    </div>
+
+</div>
+
+    </section>
+
+
+    <a href="../index.html" class="analysis-back">
+        <i data-lucide="arrow-left"></i>
+        <span data-en="Back to Portfolio"
+              data-ar="العودة إلى الموقع">
+            Back to Portfolio
+        </span>
+    </a>
+
+</main>
+
+
+<footer class="site-footer">
+    <p>
+        © 2026 Sami Alaslami.
+        <span data-en="All Rights Reserved."
+              data-ar="جميع الحقوق محفوظة.">
+            All Rights Reserved.
+        </span>
+    </p>
+</footer>
+
+
+<script>
+
+    const languageButton =
+        document.getElementById("language-toggle");
+
+    const themeButton =
+        document.getElementById("theme-toggle");
+
+    let currentLanguage =
+        localStorage.getItem("portfolioLanguage") || "en";
+
+
+    function setLanguage(language) {
+
+        currentLanguage = language;
+
+        document.documentElement.lang = language;
+
+        document.documentElement.dir =
+            language === "ar" ? "rtl" : "ltr";
+
+        document.title = language === "ar"
+            ? "تحليل أداء مبيعات التجزئة | سامي الأسلمي"
+            : "Retail Sales Analysis | Sami Alaslami";
+
+        document.querySelectorAll("[data-en][data-ar]")
+            .forEach(element => {
+
+                const text = element.getAttribute(
+                    language === "ar" ? "data-ar" : "data-en"
+                );
+
+                element.textContent = text;
+
+            });
+
+        localStorage.setItem("portfolioLanguage", language);
+    }
+
+
+    function updateThemeIcon() {
+
+        const isDark =
+            document.body.classList.contains("dark-mode");
+
+        themeButton.innerHTML = isDark
+            ? '<i data-lucide="sun"></i>'
+            : '<i data-lucide="moon"></i>';
+
+        lucide.createIcons();
+    }
+
+
+    languageButton.addEventListener("click", () => {
+
+        setLanguage(
+            currentLanguage === "en" ? "ar" : "en"
+        );
+
+    });
+
+
+    themeButton.addEventListener("click", () => {
+
+        document.body.classList.toggle("dark-mode");
+
+        localStorage.setItem(
+            "portfolioTheme",
+            document.body.classList.contains("dark-mode")
+                ? "dark"
+                : "light"
+        );
+
+        updateThemeIcon();
+
+    });
+
+
+    document.addEventListener("DOMContentLoaded", () => {
+
+        setLanguage(currentLanguage);
+
+        const savedTheme =
+            localStorage.getItem("portfolioTheme") === "dark";
+
+        document.body.classList.toggle("dark-mode", savedTheme);
+
+        lucide.createIcons();
+
+        updateThemeIcon();
+
+    });
+
+</script>
+
+</body>
+</html>
