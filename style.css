@@ -4827,9 +4827,10 @@ html[lang="en"] .awn-page .main-nav {
             ),
             url("images/asir-day-mobile.webp");
 
-        background-size: cover;
-        background-position: center;
-        background-attachment: fixed;
+        background-size: 100% auto !important;
+        background-position: center top !important;
+        background-repeat: no-repeat !important;
+        background-attachment: fixed !important;
     }
 
     body.home-page.dark-mode {
@@ -4840,9 +4841,10 @@ html[lang="en"] .awn-page .main-nav {
             ),
             url("images/asir-night-mobile.webp");
 
-        background-size: cover;
-        background-position: center;
-        background-attachment: fixed;
+        background-size: 100% auto !important;
+        background-position: center top !important;
+        background-repeat: no-repeat !important;
+        background-attachment: fixed !important;
     }
 
 }
