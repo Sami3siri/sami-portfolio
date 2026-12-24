@@ -4827,7 +4827,7 @@ html[lang="en"] .awn-page .main-nav {
             ),
             url("images/asir-day-mobile.webp");
 
-        background-size: 100% auto !important;
+        background-size: 50% auto !important;
         background-position: center top !important;
         background-repeat: no-repeat !important;
         background-attachment: fixed !important;
@@ -4841,7 +4841,7 @@ html[lang="en"] .awn-page .main-nav {
             ),
             url("images/asir-night-mobile.webp");
 
-        background-size: 100% auto !important;
+        background-size: 50% auto !important;
         background-position: center top !important;
         background-repeat: no-repeat !important;
         background-attachment: fixed !important;
