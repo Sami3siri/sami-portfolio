@@ -4816,10 +4816,23 @@ body.dark-mode .awn-showcase-arrow:hover:not(:disabled) {
 html[lang="en"] .awn-page .main-nav {
     left: calc(50% + 35px);
 }
-/* MOBILE BACKGROUND */
+/* MOBILE FIXED BACKGROUND */
 @media (max-width: 768px) {
 
-    body.home-page:not(.dark-mode) {
+    body.home-page {
+        background-color: transparent !important;
+        background-image: none !important;
+        background-attachment: initial !important;
+    }
+
+    body.home-page::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        pointer-events: none;
+
+        background-color: var(--bg);
         background-image:
             linear-gradient(
                 rgba(25, 23, 17, 0.52),
@@ -4827,24 +4840,18 @@ html[lang="en"] .awn-page .main-nav {
             ),
             url("images/asir-day-mobile.webp");
 
-        background-size: 50% auto !important;
-        background-position: center top !important;
-        background-repeat: no-repeat !important;
-        background-attachment: fixed !important;
+        background-size: 100% auto;
+        background-position: center top;
+        background-repeat: no-repeat;
     }
 
-    body.home-page.dark-mode {
+    body.home-page.dark-mode::after {
         background-image:
             linear-gradient(
                 rgba(5, 5, 14, 0.42),
                 rgba(5, 5, 14, 0.42)
             ),
             url("images/asir-night-mobile.webp");
-
-        background-size: 50% auto !important;
-        background-position: center top !important;
-        background-repeat: no-repeat !important;
-        background-attachment: fixed !important;
     }
 
 }
