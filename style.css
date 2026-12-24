@@ -4823,7 +4823,7 @@ html[lang="en"] .awn-page .main-nav {
         background-image:
             linear-gradient(rgba(25, 23, 17, 0.45), rgba(25, 23, 17, 0.45)),
             url("images/asir-day-mobile.webp") !important;
-        background-size: 100% auto !important;
+        background-size: cover !important;
         background-position: center top !important;
         background-repeat: no-repeat !important;
         background-attachment: fixed !important;
@@ -4833,10 +4833,10 @@ html[lang="en"] .awn-page .main-nav {
         background-image:
             linear-gradient(rgba(5, 5, 14, 0.42), rgba(5, 5, 14, 0.42)),
             url("images/asir-night-mobile.webp") !important;
-        background-size: 100% auto !important;
+        background-size: cover !important;
         background-position: center top !important;
         background-repeat: no-repeat !important;
-        background-attachment: scroll !important;
+        background-attachment: fixed !important;
     }
 
 }
