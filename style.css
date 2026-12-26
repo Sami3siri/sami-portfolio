@@ -2973,7 +2973,7 @@ body.home-page:not(.dark-mode) {
             rgba(25, 23, 17, 0.32),
             rgba(25, 23, 17, 0.32)
         ),
-        url("images/asir-day.jpg");
+        url("images/portfolio_day_8k.jpg.webp");
 
     background-size: cover;
     background-position: center center;
@@ -2994,7 +2994,7 @@ body.home-page.dark-mode {
             rgba(5, 5, 14, 0.42),
             rgba(5, 5, 14, 0.42)
         ),
-        url("images/asir-night.webp");
+        url("images/portfolio_night_8k.jpg.webp");
 }
 
 /* MOBILE */
@@ -3015,7 +3015,7 @@ body.home-page:not(.dark-mode) {
     rgba(25, 23, 17, 0.52),
     rgba(25, 23, 17, 0.52)
 ),
-        url("images/asir-day.jpg");
+        url("images/portfolio_day_8k.jpg.webp");
 
     background-size: cover;
     background-position: center;
@@ -3145,7 +3145,7 @@ body.home-page.dark-mode {
             rgba(5, 5, 14, 0.42),
             rgba(5, 5, 14, 0.42)
         ),
-        url("images/asir-night.webp") !important;
+        url("images/portfolio_night_8k.jpg.webp") !important;
 
     background-size: cover !important;
     background-position: center center !important;
@@ -4848,7 +4848,7 @@ html[lang="en"] .awn-page .main-nav {
                 rgba(25, 23, 17, 0.52),
                 rgba(25, 23, 17, 0.52)
             ),
-            url("images/asir-day-mobile.webp");
+            url("images/portfolio_day_mobile.webp");
 
         background-size: 100% auto;
         background-position: center top;
@@ -4861,6 +4861,6 @@ html[lang="en"] .awn-page .main-nav {
                 rgba(5, 5, 14, 0.42),
                 rgba(5, 5, 14, 0.42)
             ),
-            url("images/asir-night-mobile.webp");
+            url("images/portfolio_night_mobile.webp");
     }
 }
