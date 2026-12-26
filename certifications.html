@@ -11,6 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
     <style>
         /* PAGE */
@@ -145,6 +146,31 @@
             border: 0;
             pointer-events: none;
             background: white;
+        }
+
+        /* MOBILE: FULL CERTIFICATE PREVIEW */
+
+        @media (max-width: 600px) {
+            .cert-preview {
+                display: block;
+                line-height: 0;
+            }
+
+            .cert-preview.has-mobile-canvas {
+                aspect-ratio: auto;
+                height: auto;
+            }
+
+            .cert-preview.has-mobile-canvas iframe {
+                display: none;
+            }
+
+            .cert-preview .mobile-cert-canvas {
+                display: block;
+                width: 100%;
+                height: auto;
+                background: #fff;
+            }
         }
 
         .preview-icon {
@@ -1217,35 +1243,66 @@
         });
 
 
-        // MOBILE CERTIFICATE PREVIEW: FIT THE FULL PDF PAGE
+        // MOBILE CERTIFICATE PREVIEWS
+        // Render the first page of each certificate directly into a canvas.
+        // Desktop continues using the original PDF iframe previews.
 
-        function updateCertificatePreviewFit() {
+        async function renderMobileCertificatePreviews() {
             const isMobile = window.matchMedia("(max-width: 600px)").matches;
 
-            document.querySelectorAll(".cert-preview iframe").forEach(frame => {
-                if (!frame.dataset.originalSrc) {
-                    frame.dataset.originalSrc = frame.getAttribute("src");
+            if (!isMobile || !window.pdfjsLib) return;
+
+            pdfjsLib.GlobalWorkerOptions.workerSrc =
+                "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+            const previewFrames =
+                document.querySelectorAll(".cert-preview iframe");
+
+            for (const frame of previewFrames) {
+                const preview = frame.closest(".cert-preview");
+
+                if (!preview || preview.querySelector(".mobile-cert-canvas")) {
+                    continue;
                 }
 
-                const originalSrc = frame.dataset.originalSrc;
-                const mobileSrc = originalSrc.split("#")[0] +
-                    "#page=1&zoom=page-fit&toolbar=0&navpanes=0";
-                const nextSrc = isMobile ? mobileSrc : originalSrc;
+                const pdfUrl = frame.getAttribute("src").split("#")[0];
+                const canvas = document.createElement("canvas");
+                canvas.className = "mobile-cert-canvas";
+                canvas.setAttribute("aria-hidden", "true");
+                preview.appendChild(canvas);
 
-                if (frame.getAttribute("src") !== nextSrc) {
-                    frame.setAttribute("src", nextSrc);
+                try {
+                    const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
+                    const page = await pdf.getPage(1);
+                    const baseViewport = page.getViewport({ scale: 1 });
+                    const displayWidth = preview.clientWidth;
+                    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+                    const scale = (displayWidth / baseViewport.width) * pixelRatio;
+                    const viewport = page.getViewport({ scale });
+
+                    canvas.width = Math.round(viewport.width);
+                    canvas.height = Math.round(viewport.height);
+
+                    const context = canvas.getContext("2d", { alpha: false });
+
+                    await page.render({
+                        canvasContext: context,
+                        viewport: viewport
+                    }).promise;
+
+                    preview.classList.add("has-mobile-canvas");
+
+                } catch (error) {
+                    canvas.remove();
+                    console.error("Unable to render certificate preview:", pdfUrl, error);
                 }
-            });
+            }
         }
-
-        window.addEventListener("resize", updateCertificatePreviewFit);
 
 
         // INITIALIZE
 
         document.addEventListener("DOMContentLoaded", () => {
-
-            updateCertificatePreviewFit();
 
             const savedLanguage =
                 localStorage.getItem("portfolioLanguage") || "en";
@@ -1260,6 +1317,8 @@
             lucide.createIcons();
 
             updateThemeIcon();
+
+            renderMobileCertificatePreviews();
         });
 
     </script>
