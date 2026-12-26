@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 
@@ -1218,9 +1217,35 @@
         });
 
 
+        // MOBILE CERTIFICATE PREVIEW: FIT THE FULL PDF PAGE
+
+        function updateCertificatePreviewFit() {
+            const isMobile = window.matchMedia("(max-width: 600px)").matches;
+
+            document.querySelectorAll(".cert-preview iframe").forEach(frame => {
+                if (!frame.dataset.originalSrc) {
+                    frame.dataset.originalSrc = frame.getAttribute("src");
+                }
+
+                const originalSrc = frame.dataset.originalSrc;
+                const mobileSrc = originalSrc.split("#")[0] +
+                    "#page=1&zoom=page-fit&toolbar=0&navpanes=0";
+                const nextSrc = isMobile ? mobileSrc : originalSrc;
+
+                if (frame.getAttribute("src") !== nextSrc) {
+                    frame.setAttribute("src", nextSrc);
+                }
+            });
+        }
+
+        window.addEventListener("resize", updateCertificatePreviewFit);
+
+
         // INITIALIZE
 
         document.addEventListener("DOMContentLoaded", () => {
+
+            updateCertificatePreviewFit();
 
             const savedLanguage =
                 localStorage.getItem("portfolioLanguage") || "en";
